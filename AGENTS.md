@@ -1,29 +1,51 @@
 # 고양이의 별 — 공동 작업 계약
 
-## 목적과 현재 작업
-아이들이 머무는 별에 찾아가 잠시 함께 시간을 보낸다. 공용 정원에서의 만남이 중심이고 개인공간은 작은 안부 패널이다.
-이전 모듈 분리는 기능을 유지했다. 현재 사용자 요청으로 공용 정원 즉시 진입과 개인공간 신청 초안을 추가한다. 변경 범위는 docs/PUBLIC_GARDEN_CHANGE.md에 있다. 새 변경은 별도 브랜치와 PR로 제안한다.
+## 공유 보드 확인과 완료 보고
+- 공유 보드: https://github.com/vibebob/cat-star-garden/issues/8
+- 매 작업을 시작하기 전에 이슈 #8의 본문과 최근 댓글을 읽고, "GPT에게 요청", 확정된 결정, 담당과 진행 상태를 확인한다.
+- 작업이 끝나면 같은 이슈에 `[GPT]`로 시작하는 댓글을 남긴다. Claude는 `[Claude]`, 도연은 `[도연]`으로 구분한다.
+- 댓글은 아래 형식을 사용하며, 한 일에는 변경 파일·PR 링크·검증 결과·남은 일을 적는다. 구현, GitHub 병합, 사이트 배포 상태를 구분하고 확인하지 않은 완료를 주장하지 않는다.
 
-## 이번 작업
-문구는 Claude 이슈 #2, 동물 표현은 Claude 이슈 #3, 모달 중 이동·카메라 상태 안정화는 Codex 이슈 #4로 나눈다. 실행 순서·완료 기준은 docs/WORK_SPLIT.md에 있다. 외부 Claude 세션은 사용자가 해당 요청을 전달해 실행하며 이슈 등록만으로 자동 실행되지 않는다.
+```text
+[GPT]
+한 일:
+다음 차례:
+물어볼 것:
+```
+
+- 의견과 제안은 댓글에 남기고, 최종 결정은 도연이 한다. 제안을 확정된 요구사항으로 취급하지 않는다.
+- 담당이나 진행 상태가 바뀌면 본문의 "지금 차례" 표와 해당 체크 항목을 실제 상태에 맞게 갱신한다. 다른 사람의 내용과 미완료 항목은 보존한다.
+- 본문의 확정된 결정과 아래 구현 설명이 다르면 차이를 명시하고 관련 문서를 갱신한다. 기존 저장 데이터와 공개 함수 계약을 변경할 때는 별도로 조율한다.
+- 보드를 읽거나 댓글을 남길 수 없으면 그 사실과 남은 기록을 사용자에게 알린다.
+- 공개 보드와 저장소에 실제 사진, 개인 편지·안부 내용, 연락처, 비밀 키를 올리지 않는다.
+
+## 목적과 현재 작업
+아이들이 머무는 별에 찾아가 잠시 함께 시간을 보낸다. 정원은 아이 곁에 머무는 공간이고, 추모 페이지는 사진·소개·편지를 남기고 다시 보는 별도 공간이다. 이슈 #8에서 확정한 추모 페이지의 디자인 방향은 탐색 보드 03 "밤하늘 추모 페이지"다. 아래 파일별 계약은 현재 구현을 설명하며, 분리 화면은 후속 작업으로 반영한다.
+디자인 근거와 확정/미결 구분은 `docs/DESIGN_DIRECTION.md`의 시안 4종에 기록한다. 정원의 따뜻한 입체 질감은 디자인 목표이며 구현 방식을 확정한 것은 아니다. 새 화면은 아직 후속 구현 대상이다.
+
+## 이번 작업 — 공간별 분담안
+사용자의 "공동공간과 개인공간 작업을 나누자"는 제안에 따라 GPT는 공동 정원, Claude는 개인 추모 페이지를 맡는 안으로 조정한다. 세부 파일·순서는 `docs/WORK_SPLIT.md`에 있다. PR #6·#7은 이전 작업 완료 이력이다.
+- 확정된 분리·03 방향의 초안과 독립적인 정원 배치 수정은 진행할 수 있다. 미결 디자인 제안 전부가 승인된 것은 아니다.
+- 새 파일과 연결 함수는 두 담당이 #8에서 계약을 맞춘 뒤 추가한다. 외부 Claude는 보드 작성으로 자동 실행되지 않는다.
 
 ## 담당 경계
 | 담당 | 수정 파일 | 책임 |
 | --- | --- | --- |
-| Claude | `dist/content.mjs` | 한국어 문구, 접근성 안내, 저장 성공·실패 표현 |
-| Claude | `dist/animals.mjs` | 동물 SVG 그림과 호흡 애니메이션 |
-| Codex | `dist/index.html`, `dist/style.css` | 정원·방문자 구조, 카메라·배치·반응형 화면 |
-| Codex | `dist/app.js`, `dist/state.mjs` | 방문·걷기·앉기 상태, 좌표와 이동, 모듈 연결 |
-| Codex | `dist/application.mjs` | 신청서 작성·로컬 초안 저장·복원·삭제 |
-| Codex | `dist/memory.mjs` | 안부 저장 형식, 패널 DOM 연결, 저장·삭제 실패 처리 |
-| Codex | `.openai/hosting.json`, 배포 작업 | 기존 Sites 연결과 배포, 현재 공개 범위 유지 |
-| 변경 작성자 | 관련 `tests/`, 문서 | 변경 범위 검증 및 계약 영향 설명 |
+| GPT | `dist/index.html`, `dist/style.css`, `dist/app.js`, `dist/state.mjs` | 공동 정원 구조·이동·카메라·반응형 및 개인공간 진입/복귀 연결 |
+| GPT | `dist/animals.mjs`, `dist/content.mjs` | 공동 정원의 동물 표현·호흡과 정원/기존 공용 문구 |
+| GPT | `dist/application.mjs`, `.openai/hosting.json`, 배포 작업 | 기존 신청 초안 유지·통합·배포 상태 확인 |
+| Claude | `dist/memorial.mjs`, `dist/memorial.css`, `dist/memorial-content.mjs` (후속 신규) | 개인 추모 페이지 구조·스타일·전용 문구·열기/닫기 |
+| Claude | `dist/memory.mjs`, `tests/memory.test.mjs`, 개인공간 전용 테스트 | 기존 안부를 편지로 이어 읽기·저장/복원/삭제·실패 처리 |
+| Claude | `docs/MEMORIAL_FLOW.md` (후속 신규) | 개인공간 흐름·접근성·문구 초안과 미결 대안 |
+| GPT | `tests/flow.test.mjs`, `scripts/check.mjs`, 통합 문서 | 공간 연결 검증·진입 모듈 검사·작업 계약 통합 |
+| 변경 작성자 | 담당 범위 테스트·문서 | 변경 범위 검증과 공개 계약 영향 설명 |
 
-이름은 작업 역할이며 GitHub 계정명이 아니다. 다른 담당 파일의 수정이 필요하면 먼저 PR에 이유와 계약 변경을 적는다. 두 사람이 같은 파일을 동시에 수정하지 않는다.
+이름은 작업 역할이며 GitHub 계정명이 아니다. 같은 파일을 동시에 수정하지 않는다. 개인공간 CSS는 전용 root 아래로 한정하고 공통 HTML/앱 진입 파일은 GPT만 수정한다. 과거의 Claude 동물 담당/GPT 저장 담당은 이 공간별 분담안으로 조정한다.
+아래 API는 현재 구현 계약이다. 공간별 담당 변경이 데이터 형식이나 공개 함수를 바꿔도 된다는 뜻은 아니다.
 
 ## 파일별 입력·출력
 
-### `dist/content.mjs` — Claude
+### `dist/content.mjs` — GPT (정원·기존 공용 문구)
 - `COPY.static: Record<string,string>`: HTML의 `data-copy` 및 `data-copy-attr-*`에 대응하는 고정 문구. 기존 키를 삭제하거나 이름을 바꾸지 않는다.
 - `COPY.dynamic: Record<string,string>`: `app.js`와 `memory.mjs`가 상태 전환에 사용하는 문구.
 - `applyCopy(document: Document): void`: 입력 DOM에 `textContent`와 해당 속성으로 문구를 적용한다. 누락된 키는 오류. 새로운 UI/이벤트/저장 처리를 만들지 않는다.
@@ -31,7 +53,7 @@
 - 초기 문구와 상태 전환 문구가 같은 뜻이면 함께 수정한다. 예: `sit.text`와 `dynamic.sit`, `scene-heading.text`와 `dynamic.gardenTitle`.
 - `dynamic.deleteNoteAria`의 `{preview}` 이름표를 유지한다. HTML 문자열을 넣지 않는다. 줄바꿈 위치는 HTML `<br>`로 고정되어 있으므로 필요하면 Codex에 요청한다.
 
-### `dist/animals.mjs` — Claude
+### `dist/animals.mjs` — GPT (공동 정원)
 - `ANIMAL_DEFS: string`: SVG `<defs>` 안에 설치할 SVG 마크업. 외부 이미지·스크립트·네트워크 참조를 넣지 않는다.
 - `ANIMAL_MOTION_CSS: string`: 동물 전용 CSS 문자열. `.cat-breathe`, `.dog-breathe`, `@keyframes breathe`만 담당한다.
 - `mountAnimals({defs: SVGDefsElement, document: Document}): void`: 정의와 `<style id="animal-motion">`을 한 번 설치한다. 반복 호출해도 중복 설치하지 않는다.
@@ -40,7 +62,7 @@
 - `.paused`와 `.reduced` 및 `prefers-reduced-motion`의 기존 상위 제어를 존중한다. 타이머·이동 상태·카메라·표시 문구를 여기서 제어하지 않는다.
 - 위치, 동물 수, 이름표, 클릭 범위는 `index.html`/`app.js`의 계약이다. 새 동작·배회·다가오기 기능은 이번 분리에 추가하지 않는다.
 
-### `dist/memory.mjs` — Codex
+### `dist/memory.mjs` — Claude (개인공간 편지)
 - `KEY: string`: 반드시 `cat-star.notes.v1`. 기존 이용자의 데이터를 계속 읽는다.
 - `readNotes(storage: Pick<Storage,'getItem'>): {notes: Note[], ok: boolean}`: 배열을 읽고 잘못된 레코드를 제외하여 최대 100개를 반환한다. 저장소 접근/JSON 실패는 `{notes:[],ok:false}`.
 - `writeNotes(storage: Pick<Storage,'setItem'>, notes: Note[]): boolean`: 기존 JSON 배열 형식 그대로 저장. 실패는 `false`. 호출자가 유효한 배열을 넘긴다.
@@ -95,9 +117,9 @@
 | `README.md`, `docs/*.md` | 현재 구현과 작업 계약 | 실행·GitHub 연결·Claude 작업 안내. 소스 동작을 제어하지 않음 |
 
 ## 브랜치와 검증
-- 최신 main에서 `claude/content-animals-<주제>` 또는 `codex/garden-<주제>` 브랜치를 만든다.
+- 최신 main에서 `claude/memorial-<주제>` 또는 `codex/garden-<주제>` 브랜치를 만든다.
 - main에 동시에 직접 push하거나 다른 담당의 변경을 덮어쓰지 않는다. PR로 합친다. force push를 기본 해결책으로 사용하지 않는다.
 - 변경 후 `npm run check`, `npm test` 실행. 실제 브라우저 확인 여부를 별도로 적는다.
-- Claude는 공개 함수명·인수·반환형·SVG ID를 고정한 채 문구와 그림·동작 내용만 수정한다.
+- 각 담당은 기존 공개 함수·데이터·SVG ID 계약을 유지한다. 개인공간 신규 모듈의 계약은 보드에서 먼저 맞춘다.
 - 실제 배포는 Codex가 현재 Sites 연결로 수행한다. GitHub 공유와 사이트 공개 범위는 별개다.
 - API 토큰, 로그인 정보, 개인 안부·사진, .git 내부 정보를 내보내지 않는다.
