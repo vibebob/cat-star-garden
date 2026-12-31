@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171e32"><title data-copy="page.title"></title><meta name="description" content="" data-copy-attr-content="page.description"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="app" class="visiting">
+<div class="sky-glow"></div><div id="stars" aria-hidden="true"></div>
+<header><a class="brand" href="./" aria-label="" data-copy-attr-aria-label="brand.aria-label"><span class="brand-star">✧</span><span data-copy="header.brand"></span></a><div class="tools"><button id="apply" class="apply-link"><span data-copy="application.open"></span></button><span class="prototype"><span data-copy="header.prototype"></span></span><button id="motion" class="icon-btn" aria-label="" data-copy-attr-aria-label="motion.aria-label" aria-pressed="false">Ⅱ</button><button id="help" class="icon-btn" aria-label="" data-copy-attr-aria-label="help.aria-label">?</button></div></header>
+<section id="welcome" class="welcome" hidden aria-labelledby="welcome-title"><p class="eyebrow"><span data-copy="welcome.eyebrow"></span></p><h1 id="welcome-title"><span data-copy="welcome-title.text"></span><br><span data-copy="welcome-title.text.2"></span></h1><p class="welcome-copy"><span data-copy="welcome-copy.text"></span><br><span data-copy="welcome-copy.text.2"></span></p><button id="enter" class="primary"><span data-copy="enter.text"></span><span aria-hidden="true">✧</span></button><p class="sample"><span data-copy="sample.text"></span></p></section>
+<section class="scene-wrap" aria-label="" data-copy-attr-aria-label="scene-wrap.aria-label">
+<svg id="scene" viewBox="0 0 1000 850" role="img" aria-labelledby="scene-title scene-desc"><title id="scene-title" data-copy="scene-title.text"></title><desc id="scene-desc" data-copy="scene-desc.text"></desc>
+<defs>
+<radialGradient id="land" cx="55%" cy="20%" r="85%"><stop stop-color="#899b74"/><stop offset=".6" stop-color="#637f66"/><stop offset="1" stop-color="#3c5c54"/></radialGradient>
+<linearGradient id="rock" x2="0" y2="1"><stop stop-color="#485b58"/><stop offset="1" stop-color="#273340"/></linearGradient>
+<radialGradient id="leaf"><stop stop-color="#b2bc83"/><stop offset=".6" stop-color="#7e956c"/><stop offset="1" stop-color="#4f735b"/></radialGradient>
+<linearGradient id="trunk" x2="1" y2="0"><stop stop-color="#665442"/><stop offset=".5" stop-color="#937b51"/><stop offset="1" stop-color="#5a4c3d"/></linearGradient>
+
+<linearGradient id="cream" x2=".4" y2="1"><stop stop-color="#fff2db"/><stop offset="1" stop-color="#cebea5"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#ffda8d" stop-opacity=".45"/><stop offset="1" stop-color="#ffda8d" stop-opacity="0"/></radialGradient>
+<radialGradient id="cushion"><stop stop-color="#dac8a5"/><stop offset="1" stop-color="#a78d73"/></radialGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#1b2e31" flood-opacity=".22"/></filter>
+<g id="flower"><path d="M0 0v9" stroke="#91a87b" stroke-width="2"/><g fill="#f1dfb8"><ellipse rx="3" ry="6" cy="-4"/><ellipse rx="6" ry="3" cx="-4"/><ellipse rx="6" ry="3" cx="4"/><ellipse rx="3" ry="5" cy="4"/></g><circle r="2.5" fill="#dcb06d"/></g>
+<g id="tree"><path d="M-19 15Q-5-64-20-116L-59-152L-50-166L-12-137L12-180L22-174L8-116Q2-44 24 15Z" fill="url(#trunk)"/><path d="M-7-39Q-3-101-16-127" stroke="#ba9d6c" stroke-opacity=".35" stroke-width="3" fill="none"/><g fill="url(#leaf)" filter="url(#softShadow)"><ellipse cx="-67" cy="-158" rx="58" ry="40"/><ellipse cx="30" cy="-170" rx="67" ry="46"/><ellipse cy="-211" rx="72" ry="45"/><ellipse cx="-43" cy="-208" rx="46" ry="38"/><ellipse cx="73" cy="-193" rx="41" ry="34"/><ellipse cx="6" cy="-150" rx="48" ry="29"/></g><g fill="#c1c58c" opacity=".35"><ellipse cx="-58" cy="-222" rx="17" ry="7" transform="rotate(-18 -58 -222)"/><ellipse cx="15" cy="-239" rx="21" ry="7"/><ellipse cx="62" cy="-212" rx="16" ry="6" transform="rotate(25 62 -212)"/></g></g>
+
+
+<g id="visitor-standing"><ellipse cy="5" rx="19" ry="7" fill="#29453c" opacity=".25"/><g id="legs" fill="#c9baa0"><rect x="-12" y="-23" width="10" height="27" rx="5"/><rect x="3" y="-23" width="10" height="27" rx="5"/></g><path d="M-19-56Q0-68 19-56L24-17Q0-6-24-17Z" fill="url(#cream)"/><path d="M-18-52L-26-29M18-52L25-30" stroke="#e2d2b5" stroke-width="11" stroke-linecap="round"/><circle cy="-76" r="20" fill="#bba18a"/><path d="M-21-73Q-26-102 0-102Q26-102 21-71Q0-63-21-73Z" fill="#665347"/><circle cx="-10" cy="-68" r="10" fill="#665347"/></g>
+<g id="visitor-sitting"><ellipse cy="8" rx="31" ry="10" fill="#29453c" opacity=".22"/><ellipse cx="10" cy="-2" rx="25" ry="14" fill="#d4c5aa"/><path d="M-23-47Q-3-61 14-44L20-5Q-4 8-30-3Z" fill="url(#cream)"/><path d="M14-34Q27-20 29-8" stroke="#e6d7bd" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-67" r="21" fill="#bfa58b"/><path d="M-28-64Q-33-95-7-96Q20-95 16-66Q-8-53-28-64Z" fill="#665347"/><circle cx="-23" cy="-56" r="11" fill="#665347"/></g>
+</defs>
+<g id="world">
+<ellipse cx="501" cy="671" rx="317" ry="65" fill="#091324" opacity=".26" filter="url(#blur)"/>
+<path d="M105 477C102 717 363 765 520 753C756 742 892 641 894 477Z" fill="url(#rock)"/><path d="M148 577Q190 665 326 692M729 651q69-23 104-70" fill="none" stroke="#637364" stroke-opacity=".15" stroke-width="3"/>
+<ellipse id="ground" cx="500" cy="477" rx="395" ry="206" fill="url(#land)"/>
+<ellipse cx="500" cy="477" rx="387" ry="199" fill="none" stroke="#b4bb85" stroke-opacity=".23" stroke-width="4"/>
+<g id="grass" pointer-events="none"></g>
+<path d="M425 663Q445 564 498 521T428 413Q384 388 354 390" stroke="#a3a17c" stroke-width="48" fill="none" opacity=".65"/>
+<g id="stones" pointer-events="none"></g>
+<g transform="translate(330 357)" filter="url(#softShadow)"><path d="M-88 0L0-52L86-4V85L0 115L-88 75Z" fill="#927d5d"/><path d="M0-52L86-4V85L0 115Z" fill="#75684f"/><path d="M-108 4L0-72L106-12L88 5L0-46L-88 24Z" fill="#786a5a"/><path d="M-108 4L0-72L8-63L-101 13Z" fill="#b2a083"/><path d="M-63 27L-9-1V88L-63 100Z" fill="#524c3e"/><path d="M-57 34L-16 13V82L-57 91Z" fill="#debb7e" opacity=".8"/><ellipse cx="-36" cy="80" rx="25" ry="10" fill="#e7c898"/><path d="M21 17l35 19v36L21 56Z" fill="#f3ca83"/><path d="M38 26v36M21 37l35 19" stroke="#a88b62" stroke-width="3"/><circle cx="-34" cy="37" r="66" fill="url(#lamp)"/></g>
+<ellipse cx="660" cy="460" rx="103" ry="30" fill="#304f46" opacity=".2"/>
+<use href="#tree" transform="translate(675 454) scale(1.15)"/>
+<use href="#tree" transform="translate(199 474) scale(.55)"/>
+<g id="flowers" pointer-events="none"></g>
+<g transform="translate(756 546)"><ellipse cy="6" rx="26" ry="10" fill="#4a6250"/><path d="M0 0v-67" stroke="#615a45" stroke-width="6"/><path d="M-12-90h24l-2 24h-20Z" fill="#ffda90"/><path d="M-17-91l17-10 17 10Z" fill="#6d6452"/><circle cy="-76" r="87" fill="url(#lamp)"/></g>
+<g transform="translate(263 551)"><ellipse cy="6" rx="23" ry="9" fill="#4a6250"/><path d="M0 0v-47" stroke="#615a45" stroke-width="5"/><path d="M-10-66h20l-2 19h-16Z" fill="#ffda90"/><path d="M-14-67l14-9 14 9Z" fill="#6d6452"/><circle cy="-56" r="65" fill="url(#lamp)"/></g>
+<g transform="translate(309 470) scale(.78)"><ellipse cy="9" rx="58" ry="22" fill="#a993a5"/><use href="#cat-art" style="filter:grayscale(1) brightness(.6)"/></g>
+<g transform="translate(744 445) scale(.74)"><ellipse cy="10" rx="54" ry="19" fill="#a9b394"/><use href="#dog-art"/></g>
+<g transform="translate(407 565) scale(.72)"><ellipse cy="9" rx="55" ry="20" fill="#bcac8b"/><use href="#dog-art"/></g>
+<g id="target" opacity="0"><ellipse rx="15" ry="7" fill="none" stroke="#f1d49b" stroke-width="2"/><circle r="2" fill="#f1d49b"/></g>
+<g id="pet" transform="translate(598 501)"><ellipse cy="10" rx="65" ry="26" fill="#8e8066"/><ellipse cy="5" rx="64" ry="23" fill="url(#cushion)"/><ellipse cy="3" rx="56" ry="18" fill="none" stroke="#e7d0a7" stroke-width="1.4" opacity=".55"/><use href="#cat-art"/><g id="pet-label" transform="translate(0 -75)"><rect x="-27" y="-22" width="54" height="31" rx="15" fill="#233c36" fill-opacity=".8"/><text text-anchor="middle" y="-1" fill="#fff2d7" font-size="17" font-family="sans-serif"><tspan data-copy="pet.name"></tspan></text><path d="M-4 11l4 5 4-5" fill="#f2d09a"/></g><ellipse id="pet-hit" cx="0" cy="-8" rx="65" ry="55" fill="transparent" style="cursor:pointer"/></g>
+<g id="visitor" transform="translate(438 635)"><use id="visitor-art" href="#visitor-standing"/></g>
+<g id="fireflies" pointer-events="none"></g>
+</g></svg>
+</section>
+<section id="visit-ui" class="visit-ui"><div class="scene-heading"><p class="eyebrow"><span data-copy="garden.eyebrow"></span></p><h1 id="scene-heading"><span data-copy="scene-heading.text"></span></h1><p id="scene-caption"><span data-copy="scene-caption.text"></span></p></div><p class="sample-disclosure"><span data-copy="public.sample"></span></p><p id="hint" class="hint"><span data-copy="hint.text"></span></p><nav class="bottom-controls" aria-label="" data-copy-attr-aria-label="bottom-controls.aria-label"><button id="find" class="quiet"><span data-copy="find.text"></span></button><button id="sit" class="primary"><span data-copy="sit.text"></span></button><button id="memory" class="quiet"><span data-copy="memory.text"></span></button></nav><button id="leave" class="leave"><span data-copy="leave.text"></span></button></section>
+<footer id="intro-footer" hidden><span><span data-copy="footer.reassurance"></span></span><span><span data-copy="footer.caption"></span></span></footer>
+<dialog id="memory-dialog" aria-labelledby="memory-title"><form method="dialog"><button class="close" aria-label="" data-copy-attr-aria-label="memory.closeLabel">×</button></form><p class="eyebrow"><span data-copy="memory.eyebrow"></span></p><h2 id="memory-title"><span data-copy="memory-title.text"></span></h2><p class="panel-subtitle"><span data-copy="panel-subtitle.text"></span></p><div class="memory-picture" role="img" aria-label="" data-copy-attr-aria-label="memory-picture.aria-label"><svg viewBox="0 0 400 175" aria-hidden="true"><defs><linearGradient id="window-light" x2="1" y2="1"><stop stop-color="#b2bba0"/><stop offset="1" stop-color="#f9deaa"/></linearGradient></defs><rect width="400" height="175" fill="#d2c3a5"/><rect x="45" y="-15" width="200" height="148" rx="70" fill="url(#window-light)"/><path d="M145 0v136M45 69h200" stroke="#f9e7c9" stroke-width="9"/><path d="M170 70L400 175H175L60 175Z" fill="#fff2d2" opacity=".35"/><ellipse cx="230" cy="153" rx="123" ry="32" fill="#edddbf"/><use href="#cat-art" transform="translate(228 132) scale(1.65)"/></svg></div><h3><span data-copy="memory.notesHeading"></span></h3><p id="empty-note" class="empty-note"><span data-copy="empty-note.text"></span></p><ul id="notes"></ul><form id="note-form"><label for="note"><span data-copy="memory.inputLabel"></span></label><textarea id="note" maxlength="300" rows="2" placeholder="" data-copy-attr-placeholder="note.placeholder"></textarea><div class="save-row"><span><span data-copy="memory.storageHint"></span></span><button class="dark" type="submit"><span data-copy="memory.saveLabel"></span></button></div></form><p id="save-status" role="status"></p></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"><form method="dialog"><button class="close" aria-label="" data-copy-attr-aria-label="help.closeLabel">×</button></form><p class="eyebrow"><span data-copy="help.eyebrow"></span></p><h2 id="help-title"><span data-copy="help-title.text"></span></h2><p><span data-copy="help.instructions.1"></span><br><span data-copy="help.instructions.2"></span><br><span data-copy="help.instructions.3"></span></p><p><span data-copy="help.sampleDisclosure"></span></p><p><span data-copy="help.storageDisclosure"></span></p><button id="help-close" class="dark"><span data-copy="help-close.text"></span></button></dialog>
+
+<dialog id="application-dialog" aria-labelledby="application-title" aria-describedby="application-disclosure">
+<form method="dialog"><button class="close" aria-label="" data-copy-attr-aria-label="application.closeLabel">×</button></form>
+<p class="eyebrow" data-copy="application.eyebrow"></p>
+<h2 id="application-title" data-copy="application.title"></h2>
+<p class="panel-subtitle" data-copy="application.intro"></p>
+<p id="application-disclosure" class="application-disclosure" data-copy="application.disclosure"></p>
+<form id="application-form">
+<label for="application-name" data-copy="application.nameLabel"></label>
+<input id="application-name" name="petName" type="text" maxlength="20" required autocomplete="off" placeholder="" data-copy-attr-placeholder="application.namePlaceholder">
+<label for="application-species" data-copy="application.speciesLabel"></label>
+<select id="application-species" name="species" required><option value="cat" data-copy="application.cat"></option><option value="dog" data-copy="application.dog"></option></select>
+<label for="application-place" data-copy="application.placeLabel"></label>
+<input id="application-place" name="favoritePlace" type="text" maxlength="100" placeholder="" data-copy-attr-placeholder="application.placePlaceholder">
+<label for="application-story" data-copy="application.storyLabel"></label>
+<textarea id="application-story" name="story" rows="3" maxlength="300" placeholder="" data-copy-attr-placeholder="application.storyPlaceholder"></textarea>
+<p class="application-optional" data-copy="application.optional"></p>
+<button id="application-save" class="dark" type="submit" data-copy="application.save"></button>
+<button id="application-clear" class="clear-draft" type="button" data-copy="application.clear"></button>
+</form>
+<p id="application-status" role="status" aria-live="polite"></p>
+<p class="application-storage" data-copy="application.storageHint"></p>
+</dialog>
+<div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+</main><script type="module" src="app.js"></script></body></html>
