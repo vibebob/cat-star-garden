@@ -1,6 +1,8 @@
 # Claude 작업 안내
 
-먼저 `AGENTS.md` 전체와 `docs/CLAUDE_REVIEW.md`를 읽으세요.
+먼저 `AGENTS.md`, `docs/WORK_SPLIT.md`, `docs/CLAUDE_REVIEW.md`를 읽으세요.
+
+이번 담당 작업은 GitHub 이슈 #2(문구)와 #3(동물 표현)입니다. 준비된 `claude/content-animals-review` 브랜치를 사용하고 기존 변경을 보존하세요.
 
 담당 파일은 `dist/content.mjs`(문구)와 `dist/animals.mjs`(동물 그림·호흡 동작)입니다.
 정원·이동·카메라·저장·배포 파일은 Codex 담당입니다. 공개 함수·문구 키·SVG ID를 유지하세요.
