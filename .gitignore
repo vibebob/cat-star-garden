@@ -1,0 +1,18 @@
+# dist/ contains the actual buildless source. Track it.
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log
+coverage/
+# Local tooling and credentials; never export these.
+.git-credentials
+.sites-runtime/
+.sites-checkout/
+.sites-checkout-*/
+.agents/
+.codex/
+*.zip
+*.tar.gz
