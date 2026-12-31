@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- 개인공간만 따로 보는 개발용 화면. dist 밖에 있어 배포되지 않는다.
+     저장소 루트에서 python3 -m http.server 8000 실행 후 /preview/memorial.html 을 연다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>보리의 이야기 미리보기</title>
+<base href="../dist/">
+<link rel="stylesheet" href="memorial.css">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#161f30;color:#f3e9d6;font:16px/1.7 sans-serif}#garden button{font:inherit;padding:14px 24px;border:0;border-radius:30px;background:#eac891;color:#3d3c32;cursor:pointer}</style>
+</head>
+<body>
+<div id="garden"><button id="open" type="button">보리의 이야기 열기</button></div>
+<section id="memorial" hidden></section>
+<script type="module">
+import {initMemorial} from './memorial.mjs';
+const garden=document.getElementById('garden'),button=document.getElementById('open');
+let storage;try{storage=window.localStorage;}catch{storage={getItem(){throw Error()},setItem(){throw Error()}};}
+const memorial=initMemorial({root:document.getElementById('memorial'),storage,onClose(){garden.inert=false;button.focus();}});
+const open=()=>{garden.inert=true;memorial.open();};
+button.onclick=open;open();
+</script>
+</body>
+</html>
