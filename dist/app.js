@@ -6,6 +6,7 @@ import {initApplication} from './application.mjs';
 applyCopy(document);
 mountAnimals({defs:document.querySelector('#scene > defs'),document});
 const $=id=>document.getElementById(id), app=$('app'), scene=$('scene'), world=$('world');
+const dialogs=[$('memory-dialog'),$('help-dialog'),$('application-dialog')];
 const media=matchMedia('(prefers-reduced-motion: reduce)');
 let reduced=media.matches,paused=false,mode='explore',position={x:438,y:635},target={...position},moving=false,sitOnArrival=false,last=0,time=0;
 let storage;try{storage=window.localStorage;}catch{storage={getItem(){throw Error()},setItem(){throw Error()}};}
@@ -35,9 +36,24 @@ $('find').onclick=()=>{walkTo(SEAT);announce(COPY.dynamic.findAnnouncement);};
 $('pet-hit').addEventListener('click',e=>{e.stopPropagation();walkTo(SEAT,true);});
 scene.addEventListener('click',e=>{if(mode==='intro'||e.target===$('pet-hit'))return;const matrix=world.getScreenCTM();if(!matrix)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());if(Math.hypot((p.x-500)/395,(p.y-477)/206)<=1)walkTo(p);});
 $('leave').onclick=()=>{moving=false;sitOnArrival=false;position={x:438,y:635};target={...position};$('target').setAttribute('opacity','0');setMode('intro');app.classList.remove('visiting');app.classList.add('intro');$('welcome').hidden=false;$('intro-footer').hidden=false;$('visit-ui').hidden=true;$('enter').focus({preventScroll:true});paintVisitor();};
-function frame(t){const dt=last?Math.min((t-last)/1000,.05):0;last=t;if(!paused)time+=dt;if(moving){const p=stepToward(position,target,dt,130);position={x:p.x,y:p.y};if(p.arrived)finishWalk();paintVisitor();}requestAnimationFrame(frame);}requestAnimationFrame(frame);
+function frame(t){
+ const dt=last?Math.min((t-last)/1000,.05):0;
+ // Advance the clock even behind a dialog so closing it never adds a time jump.
+ last=t;
+ const dialogOpen=dialogs.some(dialog=>dialog.open);
+ if(!paused&&!dialogOpen)time+=dt;
+ // Preserve the destination and pending sit request while the visitor reads.
+ if(moving&&!dialogOpen){
+  const p=stepToward(position,target,dt,130);
+  position={x:p.x,y:p.y};
+  if(p.arrived)finishWalk();
+  paintVisitor();
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 $('help').onclick=()=>$('help-dialog').showModal();$('help-close').onclick=()=>$('help-dialog').close();
-for(const dialog of [$('memory-dialog'),$('help-dialog'),$('application-dialog')])dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+for(const dialog of dialogs)dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 window.addEventListener('pagehide',()=>{last=0;});
 
 // The public garden is open immediately; farewell still allows a return visit.
