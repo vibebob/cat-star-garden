@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">별의 정원 공용공간 배치 기획안</title><desc id="map-desc">남서쪽 도착길, 중앙 잔디마당, 서북쪽 큰 나무 아래, 동쪽 물가 산책길, 북동쪽 별빛 언덕을 순환 길이 잇는다.</desc>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b1827"/><stop offset="1" stop-color="#152e38"/></linearGradient>
+<linearGradient id="land" x2=".6" y2="1"><stop stop-color="#567964"/><stop offset="1" stop-color="#294f45"/></linearGradient>
+<linearGradient id="water" x2="1" y2="1"><stop stop-color="#619ba1"/><stop offset="1" stop-color="#2b596d"/></linearGradient>
+<radialGradient id="lawn"><stop stop-color="#85a680"/><stop offset="1" stop-color="#5e8b6c"/></radialGradient>
+<symbol id="cat-symbol" viewBox="-18 -20 36 40"><ellipse cy="9" rx="13" ry="9" fill="currentColor"/><path d="M-11 1l-2-15 9 6h8l9-6-2 15Z" fill="currentColor"/><circle cx="-4" cy="-2" r="1.2" fill="#253e36"/><circle cx="4" cy="-2" r="1.2" fill="#253e36"/></symbol>
+<symbol id="person-symbol" viewBox="-14 -20 28 40"><ellipse cy="14" rx="12" ry="5" fill="#132b35" opacity=".25"/><circle cy="-10" r="6" fill="currentColor"/><path d="M-8 12V2a8 8 0 0116 0v10Z" fill="currentColor"/></symbol>
+</defs>
+<g font-family="sans-serif">
+<rect width="1280" height="860" rx="30" fill="url(#sky)"/>
+<g fill="#e4c886" opacity=".7"><circle cx="86" cy="100" r="2"/><circle cx="1171" cy="80" r="2"/><circle cx="1108" cy="731" r="2"/><circle cx="165" cy="135" r="1.5"/><circle cx="683" cy="65" r="2"/></g>
+<text x="62" y="65" fill="#bcd0cd" font-size="19" letter-spacing="2">별의 정원 · 구역과 동선 초안</text>
+<ellipse cx="654" cy="710" rx="513" ry="61" fill="#020c14" opacity=".3"/>
+<path d="M120 451Q87 263 293 209Q394 115 591 189Q762 73 977 171Q1176 199 1163 383Q1256 531 1095 650Q876 782 658 722Q399 800 223 694Q100 621 120 451Z" fill="#203a38" transform="translate(0 30)"/>
+<path d="M120 451Q87 263 293 209Q394 115 591 189Q762 73 977 171Q1176 199 1163 383Q1256 531 1095 650Q876 782 658 722Q399 800 223 694Q100 621 120 451Z" fill="url(#land)" stroke="#88a68a" stroke-opacity=".32" stroke-width="3"/>
+<path d="M249 659Q249 573 374 551Q447 560 490 488Q535 385 397 352Q378 259 534 253Q690 275 812 228Q1002 192 1017 340Q1087 451 1017 534Q911 640 756 627Q606 644 490 604Q374 585 317 672" fill="none" stroke="#b7ae8c" stroke-width="43" stroke-linecap="round"/>
+<path d="M249 659Q249 573 374 551Q447 560 490 488Q535 385 397 352Q378 259 534 253Q690 275 812 228Q1002 192 1017 340Q1087 451 1017 534Q911 640 756 627Q606 644 490 604Q374 585 317 672" fill="none" stroke="#d4cab0" stroke-opacity=".42" stroke-width="2" stroke-dasharray="2 14"/>
+<ellipse cx="640" cy="465" rx="210" ry="134" fill="url(#lawn)" stroke="#c3d9aa" stroke-width="2" stroke-dasharray="7 8"/>
+<path d="M1005 354Q1190 346 1154 493Q1126 600 1001 581Q938 528 1008 485Q1083 446 1005 354Z" fill="url(#water)" stroke="#a2c3c1" stroke-opacity=".6" stroke-width="2"/>
+<path d="M1054 401q29-13 56 1m-73 78q33-14 69-1m-77 56q29-8 54-1" stroke="#c6e0d6" stroke-width="3" opacity=".5" fill="none"/>
+<path d="M972 454l80 25-14 40-79-27Z" fill="#c9af83" stroke="#836f51" stroke-width="3"/>
+<path d="M979 463l66 21m-70-11l66 21m-70-12l66 21" fill="none" stroke="#9b805e" stroke-width="2"/>
+<ellipse cx="846" cy="214" rx="133" ry="63" fill="#718c6a"/><path d="M768 246q69-71 136-4" fill="none" stroke="#aac09a" stroke-width="3" opacity=".6"/>
+<g fill="#d9bc79"><circle cx="843" cy="165" r="5"/><path d="M843 141v-12m0 63v-12m-25-15h-12m75 0h-12" stroke="#d9bc79" stroke-width="2"/></g>
+<g transform="translate(280 327)"><path d="M0 44l12-118 12 118Z" fill="#8d7255"/><ellipse cy="-60" rx="105" ry="77" fill="#284b3b"/><ellipse cx="-43" cy="-84" rx="68" ry="54" fill="#527957"/><ellipse cx="32" cy="-105" rx="72" ry="58" fill="#6b8e60"/><ellipse cx="72" cy="-56" rx="59" ry="47" fill="#64865b"/></g>
+<g fill="#e2c691"><ellipse cx="299" cy="426" rx="36" ry="18"/><ellipse cx="370" cy="413" rx="27" ry="15"/><ellipse cx="242" cy="410" rx="25" ry="13"/></g>
+<g transform="translate(579 498) rotate(-15)"><rect x="-42" y="-11" width="84" height="22" rx="11" fill="#806b50"/><ellipse cx="42" rx="8" ry="11" fill="#b99c71"/></g>
+<circle cx="680" cy="498" r="9" fill="#e8b787"/>
+<g fill="#79925d"><ellipse cx="503" cy="367" rx="38" ry="19"/><ellipse cx="790" cy="522" rx="44" ry="22"/></g>
+<g transform="translate(226 652)"><rect x="-52" y="-34" width="104" height="31" rx="7" fill="#4c6651" stroke="#a0b396"/><path d="M-35-3v25m70-25v25" stroke="#c7b795" stroke-width="6"/></g>
+<g id="cat-markers"></g><g id="visitor-markers"></g>
+<g id="route-layer" fill="none" stroke="#ffe1a1" stroke-width="7" stroke-linecap="round"><path id="route-path" d="M249 660Q249 570 374 551Q439 553 488 487L584 441" stroke-dasharray="14 13"/></g>
+<g id="viewport-layer" style="display:none"><rect x="402" y="293" width="395" height="315" rx="16" fill="#eaf5dc" fill-opacity=".05" stroke="#eaf5dc" stroke-width="3" stroke-dasharray="10 8"/><text x="420" y="588" font-size="17" fill="#f5f6df">모바일 시야 예시</text></g>
+<g fill="#f5f0da" font-size="23" font-weight="600" text-anchor="middle" paint-order="stroke" stroke="#254237" stroke-width="7" stroke-linejoin="round"><text x="257" y="727">도착길</text><text x="630" y="430">중앙 잔디마당</text><text x="288" y="492">큰 나무 아래</text><text x="1085" y="642">물가 산책길</text><text x="849" y="297">별빛 언덕</text></g>
+<g fill="#d5e0cd" font-size="16" text-anchor="middle"><text x="632" y="457">놀이 · 관찰 · 만남</text><text x="286" y="517">쉬기 · 곁에 앉기</text></g>
+<rect x="55" y="775" width="1170" height="48" rx="14" fill="#0b1c29"/><text x="78" y="805" fill="#d0ddd3" font-size="17">배치 기획도 · 실제 접속/게임 화면 아님 · 시야와 인원은 검증 전 가정</text>
+</g></svg>
