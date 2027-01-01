@@ -20,11 +20,33 @@ function setup({storage=memoryStorage(),pet}={}){
  return {root,storage,memorial,all,byClass,byText,input,status,submit,letters,closed:()=>closed};
 }
 
-test('opens, closes once per visit and reports back to the garden',()=>{
- const s=setup();assert.equal(s.root.hidden,true);s.memorial.close();assert.equal(s.closed(),0);
- s.memorial.open();s.memorial.open();assert.equal(s.root.hidden,false);assert.equal(s.memorial.isOpen(),true);
- s.byClass('memorial-back').listeners.click();assert.equal(s.root.hidden,true);assert.equal(s.closed(),1);
- s.memorial.open();let prevented=false;s.root.listeners.keydown({key:'Escape',preventDefault(){prevented=true;}});assert.equal(prevented,true);assert.equal(s.closed(),2);
+test('opens in the small garden; objects lead into the story and back',()=>{
+ const s=setup(),yard=()=>s.byClass('memorial-yard'),story=()=>s.byClass('memorial-story');
+ assert.equal(s.root.hidden,true);s.memorial.close();assert.equal(s.closed(),0);
+ s.memorial.open();s.memorial.open();assert.equal(s.root.hidden,false);assert.equal(yard().hidden,false);assert.equal(story().hidden,true);
+ let scrolled=0;Node.prototype.scrollIntoView=()=>{scrolled++;};
+ for(const [spot,jumps] of [['story',0],['photo',1],['letter',1]]){
+  scrolled=0;const button=s.byClass(`memorial-spot-${spot}`);button.listeners.click();assert.equal(yard().hidden,true);assert.equal(story().hidden,false);assert.equal(scrolled,jumps);
+  button.focused=false;s.byClass('memorial-back').listeners.click();assert.equal(yard().hidden,false);assert.equal(button.focused,true);
+ }
+ assert.equal(s.closed(),0);
+});
+
+test('Escape steps back from story to garden, then leaves once',()=>{
+ const s=setup(),escape=()=>s.root.listeners.keydown({key:'Escape',preventDefault(){}});
+ s.memorial.open();s.byClass('memorial-spot-story').listeners.click();escape();assert.equal(s.memorial.isOpen(),true);assert.equal(s.closed(),0);
+ escape();assert.equal(s.memorial.isOpen(),false);assert.equal(s.closed(),1);
+ s.memorial.open();s.byClass('memorial-exit').listeners.click();assert.equal(s.closed(),2);assert.equal(s.root.hidden,true);
+});
+
+test('without a shared garden there is no exit, and Escape stays',()=>{
+ const root=new Node('section'),memorial=initMemorial({root,storage:memoryStorage(),document});memorial.open();
+ assert.equal(walk(root).some(e=>e.textContent===T.yardExit),false);root.listeners.keydown({key:'Escape',preventDefault(){}});assert.equal(memorial.isOpen(),true);
+});
+
+test('the letterbox shows an envelope only when letters exist',()=>{
+ const s=setup();s.memorial.open();const box=s.byClass('memorial-spot-letter');assert.equal(box.classList.contains('memorial-has-letter'),false);
+ s.submit('편지');assert.equal(box.classList.contains('memorial-has-letter'),true);
 });
 
 test('keeps existing notes readable and prepends a new letter in the same format',()=>{
@@ -70,7 +92,8 @@ test('a pet without photos or details leaves those parts out',()=>{
 });
 
 test('sample photos exist and styles stay inside the memorial root',()=>{
+ for(const file of [SAMPLE_PET.figure.src,'memorial/garden.webp'])assert.ok(existsSync(new URL(`../dist/${file}`,import.meta.url)));
  for(const photo of SAMPLE_PET.photos){assert.ok(existsSync(new URL(`../dist/${photo.src}`,import.meta.url)));assert.ok(photo.alt&&photo.caption);}
  const css=readFileSync(new URL('../dist/memorial.css',import.meta.url),'utf8').replace(/\/\*[\s\S]*?\*\//g,'');
- for(const [,rule] of css.matchAll(/(?:^|[{}])\s*([^{}@]+)\{/g))for(const part of rule.split(/,(?![^(]*\))/))assert.match(part.trim(),/^\.memorial-/,`Unscoped selector: ${part}`);
+ for(const [,rule] of css.replace(/@keyframes [\w-]+\{(?:[^{}]*\{[^{}]*\})*\}/g,'').matchAll(/(?:^|[{}])\s*([^{}@]+)\{/g))for(const part of rule.split(/,(?![^(]*\))/))assert.match(part.trim(),/^\.memorial-/,`Unscoped selector: ${part}`);
 });

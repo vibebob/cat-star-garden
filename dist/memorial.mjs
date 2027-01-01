@@ -17,14 +17,38 @@ const ISLAND = `<svg viewBox="0 0 72 40" aria-hidden="true" focusable="false">
 <path d="M19 20c0-6 6-8 11-7c6 0 9 4 9 7c-1 3-19 3-20 0Z" fill="#e2a55f"/>
 <path d="M17 16l1-6l3 3h3l3-3l1 6c0 6-11 6-11 0Z" fill="#edb974"/></svg>`;
 
+/** 펼친 사진첩. 사진 두 장은 아이의 실제 사진 목록에서 온다. */
+const ALBUM = `<svg viewBox="0 0 200 112" aria-hidden="true" focusable="false">
+<ellipse cx="100" cy="98" rx="96" ry="12" fill="#0a1410" opacity=".38"/>
+<path d="M8 96L30 24Q66 14 100 30Q134 14 170 24L192 96Q146 84 100 104Q54 84 8 96Z" fill="#6f4630"/>
+<path d="M14 89L34 20Q68 11 100 26L100 98Q56 79 14 89Z" fill="#f3e3c4"/>
+<path d="M186 89L166 20Q132 11 100 26L100 98Q144 79 186 89Z" fill="#e9d5b1"/>
+<path d="M100 26V98" stroke="#a98a64" stroke-width="2"/></svg>`;
+
+const MAILBOX = `<svg viewBox="0 0 120 190" aria-hidden="true" focusable="false">
+<defs><linearGradient id="memorial-wood" x2="1"><stop stop-color="#a8703f"/><stop offset=".55" stop-color="#86552f"/><stop offset="1" stop-color="#533420"/></linearGradient>
+<linearGradient id="memorial-roof" x2="1" y2="1"><stop stop-color="#7d5a48"/><stop offset="1" stop-color="#3d2a26"/></linearGradient></defs>
+<ellipse cx="60" cy="178" rx="44" ry="9" fill="#0a1410" opacity=".5"/>
+<path d="M52 92h17v84q-8 5-17 0Z" fill="url(#memorial-wood)"/>
+<path d="M18 46h84v52q-42 8-84 0Z" fill="url(#memorial-wood)"/>
+<path d="M18 62h84M18 79h84" stroke="#4b2e1b" stroke-width="1.6" opacity=".5"/>
+<path d="M60 10L112 48Q106 54 100 51L60 24L20 51Q14 54 8 48Z" fill="url(#memorial-roof)"/>
+<path d="M60 24L20 51H100Z" fill="#8d5c34"/>
+<g class="memorial-envelope"><path d="M38 44h44v26H38Z" fill="#fbf0da"/><path d="M38 44l22 15l22-15" fill="none" stroke="#c9ae83" stroke-width="2"/></g>
+<path d="M32 66h56v8H32Z" fill="#2c1a10"/><path d="M28 74h64v22q-32 6-64 0Z" fill="url(#memorial-wood)"/>
+<path d="M60 90c-9-6-9-13-4.5-13c2.5 0 4.5 2.5 4.5 4c0-1.5 2-4 4.5-4c4.5 0 4.5 7-4.5 13Z" fill="#f3d39b"/>
+<path d="M36 176q-4-14-12-18M42 177q0-12-3-20M78 177q0-13 5-20M86 176q5-12 11-15" stroke="#5f7a45" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+
+const ENTER_MS = 650;
+
 /** 별 위치는 고정값. 매번 같은 하늘을 보여 준다. */
 const STARS = [[4,18,2],[9,52,1],[13,31,1],[18,74,2],[23,12,1],[29,44,1],[34,8,2],[41,26,1],[47,61,1],[52,14,2],[58,38,1],[63,9,1],[68,54,2],[73,22,1],[79,40,1],[84,11,2],[88,66,1],[93,29,1],[97,48,2]];
 
 export function initMemorial({
-  root, storage, onClose = () => {}, pet: initialPet = SAMPLE_PET, document = root.ownerDocument,
+  root, storage, onClose, pet: initialPet = SAMPLE_PET, document = root.ownerDocument,
   createId = () => crypto.randomUUID(), now = () => new Date().toISOString(),
 }) {
-  let pet = initialPet, notes = [], readable = true, opened = false, removed = null, photoIndex = 0;
+  let pet = initialPet, notes = [], readable = true, opened = false, removed = null, photoIndex = 0, view = 'yard', entering = 0, lastSpot = 'story';
 
   const el = (tag, props = {}, ...children) => {
     const node = document.createElement(tag);
@@ -54,6 +78,7 @@ export function initMemorial({
   }
 
   function renderLetters() {
+    ui.letterSpot.classList.toggle('memorial-has-letter', notes.length > 0);
     ui.empty.hidden = notes.length > 0;
     ui.list.replaceChildren(...notes.map(note => el('li', { class: 'memorial-letter' },
       el('time', { datetime: note.date, text: formatDate(note.date) }),
@@ -137,16 +162,75 @@ export function initMemorial({
   const jump = (label, target) => el('button', {
     type: 'button', text: label,
     onclick: () => {
-      const node = ui[target];
-      const calm = document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      node.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
-      node.focus({ preventScroll: true });
+      ui[target].scrollIntoView({ block: 'start', behavior: isCalm() ? 'auto' : 'smooth' });
+      ui[target].focus({ preventScroll: true });
     },
   });
+  const isCalm = () => document.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
 
   function heading(key, target) {
     ui[target] = el('h2', { tabindex: '-1', text: say(key) });
     return ui[target];
+  }
+
+  /** 첫 화면: 아이가 쉬는 작은 정원. 링크 목록 대신 정원 안의 물건이 이야기로 들어가는 문이다. */
+  function buildYard() {
+    const photos = pet.photos ?? [];
+    const art = (node, markup) => { node.insertAdjacentHTML('beforeend', markup); return node; };
+    const spot = (key, label, target, ...children) => {
+      const button = el('button', { type: 'button', class: `memorial-spot memorial-spot-${key}`, onclick: () => enter(key, target) },
+        ...children, el('span', { class: 'memorial-spot-name', text: say(label) }));
+      ui[`${key}Spot`] = button;
+      return button;
+    };
+    const album = art(el('span', { class: 'memorial-album' }), ALBUM);
+    album.append(...photos.slice(0, 2).map(photo => el('img', { src: photo.src, alt: '' })));
+    ui.yardTitle = el('h1', { id: 'memorial-yard-title', tabindex: '-1', text: say('yardTitle') });
+    ui.scene = el('div', { class: 'memorial-scene' },
+      el('img', { class: 'memorial-ground', src: 'memorial/garden.webp', alt: '', width: 1536, height: 1024 }),
+      el('i', { class: 'memorial-glow memorial-glow-window', 'aria-hidden': 'true' }),
+      el('i', { class: 'memorial-glow memorial-glow-lamp', 'aria-hidden': 'true' }),
+      el('i', { class: 'memorial-glow memorial-glow-star', 'aria-hidden': 'true' }),
+      spot('story', 'spotStory', null, pet.figure && el('img', { class: 'memorial-figure', src: pet.figure.src, alt: '' })),
+      spot('photo', 'spotPhotos', 'photos', album),
+      spot('letter', 'spotLetters', 'letters', art(el('span', { class: 'memorial-mailbox' }), MAILBOX)));
+    ui.yard = el('section', { class: 'memorial-yard', 'aria-labelledby': 'memorial-yard-title' },
+      el('header', { class: 'memorial-yard-bar' },
+        onClose && el('button', { type: 'button', class: 'memorial-exit', text: T.yardExit, onclick: close }),
+        el('div', {}, ui.yardTitle, el('p', { text: T.yardHint }))),
+      ui.scene);
+    return ui.yard;
+  }
+
+  function show(next) {
+    view = next;
+    ui.yard.hidden = next !== 'yard';
+    ui.story.hidden = next !== 'story';
+    root.setAttribute('aria-labelledby', next === 'yard' ? 'memorial-yard-title' : 'memorial-title');
+    root.scrollTop = 0;
+  }
+
+  function enter(key, target) {
+    if (entering || view !== 'yard') return;
+    lastSpot = key;
+    const arrive = () => {
+      entering = 0;
+      ui.yard.classList.remove('memorial-entering');
+      if (!opened) return;
+      show('story');
+      if (target) ui[target].scrollIntoView({ block: 'start' });
+      (target ? ui[target] : ui.title).focus({ preventScroll: true });
+    };
+    if (isCalm()) return arrive();
+    ui.scene.style.transformOrigin = { story: '23% 58%', photo: '41% 71%', letter: '50% 58%' }[key];
+    ui.yard.classList.add('memorial-entering');
+    entering = setTimeout(arrive, ENTER_MS);
+  }
+
+  function backToYard() {
+    if (ui.viewer.open) ui.viewer.close();
+    show('yard');
+    ui[`${lastSpot}Spot`].focus({ preventScroll: true });
   }
 
   function build() {
@@ -156,7 +240,7 @@ export function initMemorial({
 
     const island = el('span', { class: 'memorial-island' });
     island.insertAdjacentHTML('beforeend', ISLAND); // 고정된 장식 그림. 사용자 입력은 들어가지 않는다.
-    ui.back = el('button', { type: 'button', class: 'memorial-back', onclick: close }, island, el('span', { text: T.back }));
+    ui.back = el('button', { type: 'button', class: 'memorial-back', onclick: backToYard }, island, el('span', { text: T.back }));
 
     ui.title = el('h1', { id: 'memorial-title', tabindex: '-1', text: say('title') });
     const cover = photos[0] && el('figure', { class: 'memorial-cover' },
@@ -207,7 +291,7 @@ export function initMemorial({
       photos.length > 1 && el('button', { type: 'button', text: T.photoNext, onclick: () => showPhoto(photoIndex + 1) }),
       el('button', { type: 'button', text: T.photoClose, onclick: () => ui.viewer.close() })));
 
-    root.replaceChildren(sky,
+    ui.story = el('div', { class: 'memorial-story' },
       el('header', { class: 'memorial-bar' }, ui.back,
         el('nav', { 'aria-label': T.jumpLabel },
           aboutSection && jump(T.jumpAbout, 'about'), jump(T.jumpPhotos, 'photos'), jump(T.jumpLetters, 'letters'))),
@@ -217,9 +301,10 @@ export function initMemorial({
             pet.line && el('p', { class: 'memorial-line', text: pet.line }), aboutSection)),
         photoSection, letterSection,
         el('footer', { class: 'memorial-foot' },
-          el('button', { type: 'button', class: 'memorial-back-plain', text: T.back, onclick: close }),
-          pet.sample && el('p', { text: say('sample') }))),
-      ui.viewer);
+          el('button', { type: 'button', class: 'memorial-back-plain', text: T.back, onclick: backToYard }),
+          pet.sample && el('p', { text: say('sample') }))));
+    root.replaceChildren(sky, buildYard(), ui.story, ui.viewer);
+    show('yard');
     updateRemaining();
   }
 
@@ -238,16 +323,19 @@ export function initMemorial({
     opened = true;
     refresh();
     root.hidden = false;
-    root.scrollTop = 0;
-    ui.title.focus({ preventScroll: true });
+    show('yard');
+    ui.yardTitle.focus({ preventScroll: true });
   }
 
   function close() {
     if (!opened) return;
     opened = false;
+    clearTimeout(entering);
+    entering = 0;
+    ui.yard.classList.remove('memorial-entering');
     if (ui.viewer.open) ui.viewer.close();
     root.hidden = true;
-    onClose();
+    onClose?.();
   }
 
   root.classList.add('memorial-root');
@@ -257,7 +345,8 @@ export function initMemorial({
   root.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.isComposing || ui.viewer.open) return;
     event.preventDefault();
-    close();
+    if (view === 'story') backToYard();
+    else if (onClose) close();
   });
   build();
   return { open, close, isOpen: () => opened };

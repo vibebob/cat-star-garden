@@ -1,7 +1,13 @@
 /** 개인공간(추모 페이지) 전용 문구와 샘플 아이. 평문만 쓴다. 정원 문구는 content.mjs에 있다. */
 export const MEMORIAL_COPY = {
   title: '{name}의 이야기',
-  back: '정원으로 돌아가기',
+  yardTitle: '{name}의 작은 정원',
+  yardHint: '정원에 놓인 것을 눌러 보세요.',
+  yardExit: '별의 정원으로',
+  spotStory: '{name}의 이야기',
+  spotPhotos: '사진첩',
+  spotLetters: '편지함',
+  back: '작은 정원으로',
   jumpLabel: '이야기 안에서 이동하기',
   jumpAbout: '소개',
   jumpPhotos: '사진',
@@ -36,12 +42,13 @@ export const MEMORIAL_COPY = {
   restoreFailed: '되돌리지 못했어요. 다시 눌러 주세요.',
 };
 
-/** 표시용 샘플. 사진은 디자인 시안에서 잘라 낸 생성 이미지이며 실제 아이의 사진이 아니다. */
+/** 표시용 샘플. 사진은 디자인 시안에서 잘라 낸 생성 이미지이며 실제 아이의 사진이 아니다. 정원에 누운 모습(figure)도 마찬가지다. */
 export const SAMPLE_PET = {
   id: 'sample-bori',
   name: '보리',
   species: 'cat',
   sample: true,
+  figure: { src: 'memorial/bori.webp' },
   line: '햇볕과 작은 방석을 좋아해요.',
   about: [
     { label: '부르던 이름', text: '보리, 보리떡' },
